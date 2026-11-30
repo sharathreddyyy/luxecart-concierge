@@ -185,7 +185,7 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif!important;color:var(--navy)!imp
 .ss-sec .ln{flex:1;height:1px;background:var(--gold);opacity:.55;}
 
 /* form */
-[data-testid="stForm"]{max-width:1100px;background:#fff;border:1px solid var(--line)!important;border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 1px 0 var(--line);}
+[data-testid="stForm"]{background:#fff;border:1px solid var(--line)!important;border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 1px 0 var(--line);}
 .stTextArea textarea,.stNumberInput input,[data-baseweb="select"]>div{background:var(--ivory)!important;border-radius:10px!important;}
 .stButton>button{border-radius:999px!important;border:1px solid var(--gold)!important;background:#fff!important;color:var(--navy)!important;font-weight:500;}
 .stButton>button:hover{background:var(--linen)!important;}
@@ -194,6 +194,8 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif!important;color:var(--navy)!imp
 .stTabs [data-baseweb="tab-list"]{gap:1.4rem;border-bottom:1px solid var(--line);}
 .stTabs [data-baseweb="tab"]{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;}
 .stTabs [aria-selected="true"]{color:var(--navy)!important;}
+.stTabs button[role="tab"] p,.stTabs button[role="tab"] div{font-family:'IBM Plex Mono',monospace!important;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem!important;}
+.stTabs button[role="tab"][aria-selected="true"] p{color:var(--navy)!important;font-weight:600;}
 .stTabs [data-baseweb="tab-highlight"]{background:var(--gold)!important;}
 
 /* thinking */
