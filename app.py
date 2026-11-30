@@ -449,7 +449,7 @@ with tab_find:
                 for note in res.notes:
                     show(f'<div class="ss-note">{esc(note)}</div>')
                 if n < 3:
-                    show(f'<div class="ss-note"><b>Why {n} and not 3?</b> Only {n} piece{"s" if n > 1 else ""} passed every check for this request. '
+                    show(f'<div class="ss-note"><b>Why {n} and not 3?</b> Only {n} piece{"s" if n > 1 else ""} {"were" if n > 1 else "was"} a strong match and passed every check. '
                          'ShelfStylist shows fewer picks rather than padding the list with pieces that do not fit.</div>')
                 for i, p in enumerate(res.picks, 1):
                     render_pick(i, p, budget)
