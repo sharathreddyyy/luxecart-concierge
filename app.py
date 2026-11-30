@@ -126,26 +126,26 @@ html,body,[data-testid="stAppViewContainer"],[data-testid="stMarkdownContainer"]
 [data-testid="stAppViewContainer"]{background:var(--ivory);}
 [data-testid="stHeader"]{background:transparent;}
 [data-testid="stToolbar"]{display:none;}
-.block-container{max-width:1080px;padding-top:1.2rem;padding-bottom:3rem;}
+.block-container{max-width:100%!important;padding:1rem clamp(1rem,3vw,3.5rem) 3rem!important;}
 h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif!important;color:var(--navy)!important;letter-spacing:-.01em;}
 .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;}
 
 /* hero: photo + navy overlay, like the brand website */
 .ss-hero{position:relative;border-radius:22px;overflow:hidden;color:var(--ivory);background-color:var(--navy);background-size:cover;background-position:center 30%;
-  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:3.2rem 2.8rem;min-height:520px;border-bottom:4px solid var(--gold);}
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:clamp(2.2rem,5vw,4.5rem) clamp(1.6rem,5vw,5rem);min-height:clamp(520px,80vh,880px);border-bottom:4px solid var(--gold);}
 .ss-hero>*{position:relative;z-index:1;}
 .ss-logo{display:flex;align-items:center;gap:.6rem;color:var(--ivory);}
 .ss-logo b{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;letter-spacing:-.01em;}
 .ss-kicker{color:var(--goldl);font-size:.74rem;margin-top:2.2rem;}
-.ss-h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.02;margin:.6rem 0 1rem;color:var(--ivory);letter-spacing:-.02em;}
+.ss-h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2.3rem,5vw,4.8rem);line-height:1.02;margin:.6rem 0 1rem;color:var(--ivory);letter-spacing:-.02em;}
 .ss-h1 i{color:var(--goldl);font-weight:500;}
-.ss-lede{color:#E2E6EC;font-size:1.04rem;line-height:1.6;max-width:33rem;}
+.ss-lede{color:#E2E6EC;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.6;max-width:38rem;}
 .ss-ctas{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem;}
 .ss-cta{display:inline-block;border-radius:999px;padding:.7rem 1.2rem;font-weight:600;font-size:.9rem;text-decoration:none!important;}
 .ss-cta.p{background:var(--goldl);color:var(--navy)!important;}
 .ss-cta.g{border:1px solid rgba(251,248,244,.55);color:var(--ivory)!important;}
 /* frosted replay card */
-.ss-replay{background:rgba(251,248,244,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:1.3rem 1.35rem;color:var(--navy);box-shadow:0 24px 50px rgba(0,0,0,.35);}
+.ss-replay{max-width:500px;width:100%;justify-self:end;background:rgba(251,248,244,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:1.3rem 1.35rem;color:var(--navy);box-shadow:0 24px 50px rgba(0,0,0,.35);}
 .ss-replay .lb{font-size:.66rem;color:var(--gold);}
 .ss-replay .q{font-family:'Fraunces',serif;font-size:1.12rem;line-height:1.4;margin:.45rem 0 .2rem;animation:rise .7s ease-out both;}
 .ss-replay .q:after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--gold);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite;}
@@ -185,7 +185,7 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif!important;color:var(--navy)!imp
 .ss-sec .ln{flex:1;height:1px;background:var(--gold);opacity:.55;}
 
 /* form */
-[data-testid="stForm"]{background:#fff;border:1px solid var(--line)!important;border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 1px 0 var(--line);}
+[data-testid="stForm"]{max-width:1100px;background:#fff;border:1px solid var(--line)!important;border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 1px 0 var(--line);}
 .stTextArea textarea,.stNumberInput input,[data-baseweb="select"]>div{background:var(--ivory)!important;border-radius:10px!important;}
 .stButton>button{border-radius:999px!important;border:1px solid var(--gold)!important;background:#fff!important;color:var(--navy)!important;font-weight:500;}
 .stButton>button:hover{background:var(--linen)!important;}
@@ -287,6 +287,7 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif!important;color:var(--navy)!imp
 
 @media (max-width:760px){
   .ss-hero{grid-template-columns:1fr;padding:1.8rem 1.3rem;min-height:0;gap:1.4rem;}
+  .ss-replay{justify-self:stretch;max-width:none;}
   .ss-kicker{margin-top:1.2rem;}
   .ss-band{padding:1.8rem 1.3rem;}
   .ss-proof,.ss-steps,.ss-how{grid-template-columns:1fr 1fr;}
