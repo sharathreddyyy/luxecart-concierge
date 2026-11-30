@@ -194,8 +194,8 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif!important;color:var(--navy)!imp
 .stTabs [data-baseweb="tab-list"]{gap:1.4rem;border-bottom:1px solid var(--line);}
 .stTabs [data-baseweb="tab"]{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;}
 .stTabs [aria-selected="true"]{color:var(--navy)!important;}
-.stTabs button[role="tab"] p,.stTabs button[role="tab"] div{font-family:'IBM Plex Mono',monospace!important;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem!important;}
-.stTabs button[role="tab"][aria-selected="true"] p{color:var(--navy)!important;font-weight:600;}
+[role="tablist"] button p,[role="tablist"] button div,[role="tablist"] [role="tab"] p,.stTabs button[role="tab"] p{font-family:'IBM Plex Mono',monospace!important;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem!important;}
+[role="tablist"] [aria-selected="true"] p{color:var(--navy)!important;font-weight:600;}
 .stTabs [data-baseweb="tab-highlight"]{background:var(--gold)!important;}
 
 /* thinking */
