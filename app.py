@@ -17,7 +17,7 @@ import streamlit as st
 import concierge as C
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-st.set_page_config(page_title="ShelfStylist · Only what's on the shelf", page_icon="🏷️", layout="wide")
+st.set_page_config(page_title="ShelfStylist · Only what's on the shelf", page_icon=os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "favicon.png"), layout="wide")
 
 
 @st.cache_data
