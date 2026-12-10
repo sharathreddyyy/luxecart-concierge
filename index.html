@@ -73,10 +73,10 @@ opacity:0;transform:translateY(30px);transition:opacity 1s ease .4s,transform 1s
 .pb .card,.pb .plan,.pb form,.pb details{background:rgba(18,17,20,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(240,236,231,.12)} .pb .plan,.pb form{border-top:2px solid #D6B391}
 .pb details{padding:16px 20px;border-radius:8px;margin-bottom:8px} .pb .step{background:rgba(18,17,20,.6);backdrop-filter:blur(10px);padding:22px;border-radius:8px;border-top:2px solid #D6B391}
 .pb .chip{background:rgba(22,21,23,.55);font-weight:600}</style></head><body><div class=wrap>
-<header class=top><span class=mlogo style="visibility:hidden">.</span><nav><a href="#how">How it works</a><a href="#product">Product</a><a href="#about">About</a><a href="#team">Team</a><a href="#contact">Contact</a><a class=tc href="https://shelfstylist.streamlit.app">Try the stylist</a></nav></header>
+<header class=top><span class=mlogo style="visibility:hidden">.</span><nav><a href="#how">How it works</a><a href="#product">Product</a><a href="#about">About</a><a href="#team">Team</a><a href="#contact">Contact</a><a class=tc href="https://shelfstylist.streamlit.app" target="_blank" rel="noopener">Try the stylist</a></nav></header>
 <section class=hero><video autoplay muted loop playsinline preload=auto poster="hero_poster.jpg" aria-label="A couple in three outfits at one celebration"><source src="hero.mp4" type="video/mp4"></video><div class=hshade></div><div class=hlogo aria-hidden=true>SHELF STYLIST</div>
 <div class=hcopy><h1 class=hook>She said yes. So did the shelf.</h1><p class=uvp>ShelfStylist helps independent boutique owners turn a shopper’s “what should I wear to…” into a sale at any hour, through a personal stylist that only recommends what’s actually on their shelf, in the shopper’s size and budget.</p>
-<a class="btn solid" href="https://shelfstylist.streamlit.app">Try the live stylist</a> <a class="btn line" href="#contact" style="margin-left:8px">Start a free 30-day pilot</a></div><p class=credit>Video: our family photographer, used with permission</p></section>
+<a class="btn solid" href="https://shelfstylist.streamlit.app" target="_blank" rel="noopener">Try the live stylist</a> <a class="btn line" href="#contact" style="margin-left:8px">Start a free 30-day pilot</a></div><p class=credit>Video: our family photographer, used with permission</p></section>
 
 <div id=how></div><section class="wide">
 <div class="winner two"><div><p class=kick>Ask it in your own words</p><h2>Every occasion has a look. Every look should be on the shelf.</h2><p class=lead style="margin-bottom:24px">Tell the stylist the occasion, your size and your budget. It answers only with pieces this boutique really has.</p><span class=chip>Wedding guest</span><span class=chip>Sangeet night</span><span class=chip>First week at the office</span><span class=chip>Weekend away</span><span class=chip>Date night</span><span class=chip>Winter wedding</span></div>
@@ -147,9 +147,15 @@ opacity:0;transform:translateY(30px);transition:opacity 1s ease .4s,transform 1s
 <div><label for=c>Catalog size</label><select id=c name=catalog_size><option>Under 100 pieces</option><option>100 to 500 pieces</option><option>More than 500 pieces</option></select></div><div><label for=pl>Plan</label><select id=pl name=plan><option>Free 30-day pilot</option><option>Starter, $49/month</option><option>Insights, $149/month</option></select></div></div>
 <div style="margin-top:16px"><label for=q>Your shoppers’ most common question</label><textarea id=q name=question></textarea></div><button class="btn solid" style="margin-top:20px;width:100%">Request my pilot</button></form></div></section>
 <footer><span style="font:500 15px 'Bodoni Moda';letter-spacing:4px;opacity:1">SHELF STYLIST</span><span style="max-width:760px;text-align:right">© 2026 ShelfStylist · A startup brand project for INFO 7375 Branding &amp; AI, Northeastern University. Photos and video: our family photographer, used with permission. Demo catalog of 47 pieces built from public test data.</span></footer>
-<a class="btn solid mcta" href="https://shelfstylist.streamlit.app">Try the live stylist</a></div>
+<a class="btn solid mcta" href="https://shelfstylist.streamlit.app" target="_blank" rel="noopener">Try the live stylist</a></div>
 <script>
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelector('.pane[data-p="'+b.dataset.t+'"]').classList.add('on')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.3});document.querySelectorAll('.chap,.bg,.look,.ban,.wide,.pb').forEach(c=>io.observe(c));
 const nx=document.getElementById('nx');nx.value=location.href.split('?')[0].split('#')[0]+'?sent=1#contact';if(location.search.includes('sent=1'))document.getElementById('sent').style.display='block';
+
+(function(){var v=document.querySelector('video');if(!v)return;
+function go(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+window.addEventListener('pageshow',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});
+window.addEventListener('focus',go);v.addEventListener('pause',function(){if(!document.hidden)setTimeout(go,300);});
+v.addEventListener('stalled',function(){v.load();go();});go();})();
 </script></body></html>
