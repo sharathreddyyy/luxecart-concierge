@@ -9,7 +9,7 @@ Fraunces (headings), Inter (body), IBM Plex Mono (tags).
 
 The AI pipeline lives in concierge.py and is not changed by this file.
 """
-import csv, html, io, os, re
+import csv, html, io, os, re, urllib.parse
 from datetime import datetime
 
 import streamlit as st
@@ -119,7 +119,7 @@ def photo_url(p):
     cat = _DJ_CAT.get((row.get("category"), row.get("gender")))
     if not cat:
         return ""
-    slug = re.sub(r"[^a-z0-9]+", "-", str(row["name"]).lower().replace("'", "")).strip("-")
+    slug = urllib.parse.quote(str(row["name"]).strip().lower().replace(" ", "-"), safe="-")
     return f"https://cdn.dummyjson.com/product-images/{cat}/{slug}/thumbnail.webp"
 
 
