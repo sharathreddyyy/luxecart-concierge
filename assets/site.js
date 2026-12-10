@@ -1,3 +1,0 @@
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelector('.pane[data-p="'+b.dataset.t+'"]').classList.add('on')});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});document.querySelectorAll('.look,.wide,.pb').forEach(c=>io.observe(c));
-const nx=document.getElementById('nx');if(nx){nx.value=location.href.split('?')[0]+'?sent=1';if(location.search.includes('sent=1'))document.getElementById('sent').classList.add('show');}
