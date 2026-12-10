@@ -5,7 +5,7 @@ a{color:inherit} :focus-visible{outline:2px solid #D6B391;outline-offset:3px}
 header.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;font:400 14px DM Sans}
 header.top nav a{margin-left:26px;text-decoration:none} .tc{border-bottom:1px solid #F0ECE7}
 .hero{position:relative;height:810px;overflow:hidden} .hero video,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,21,23,.62) 0%,rgba(22,21,23,.08) 32%,rgba(22,21,23,.2) 58%,#161517 100%)}
+.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,21,23,.5) 0%,rgba(22,21,23,.04) 32%,rgba(22,21,23,.2) 58%,#161517 100%)}
 .hlogo{position:absolute;top:56px;left:36px;font:400 clamp(44px,10.4vw,150px)/1 'Bodoni Moda',serif;letter-spacing:.07em}
 .hcopy{position:absolute;left:40px;bottom:58px;max-width:700px} .hook{font:italic 400 50px/1.1 'Bodoni Moda'}
 .uvp{font:400 17px/1.55 DM Sans;color:#D6B391;margin:14px 0 26px;max-width:620px}
@@ -72,9 +72,9 @@ opacity:0;transform:translateY(30px);transition:opacity 1s ease .4s,transform 1s
 .pb h2{font-weight:600;text-shadow:0 2px 20px rgba(0,0,0,.55)} .pb .lead,.pb p,.pb li,.pb summary{text-shadow:0 1px 12px rgba(0,0,0,.6)} .pb .lead{opacity:1;font-weight:500} .pb .kick{font-weight:700}
 .pb .card,.pb .plan,.pb form,.pb details{background:rgba(18,17,20,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(240,236,231,.12)} .pb .plan,.pb form{border-top:2px solid #D6B391}
 .pb details{padding:16px 20px;border-radius:8px;margin-bottom:8px} .pb .step{background:rgba(18,17,20,.6);backdrop-filter:blur(10px);padding:22px;border-radius:8px;border-top:2px solid #D6B391}
-.pb .chip{background:rgba(22,21,23,.55);font-weight:600}</style></head><body><div class=wrap>
+.pb .chip{background:rgba(22,21,23,.55);font-weight:600}video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}.hero video{background:#161517 url(hero_poster.jpg) center/cover no-repeat}</style></head><body><div class=wrap>
 <header class=top><span class=mlogo style="visibility:hidden">.</span><nav><a href="#how">How it works</a><a href="#product">Product</a><a href="#about">About</a><a href="#team">Team</a><a href="#contact">Contact</a><a class=tc href="https://shelfstylist.streamlit.app" target="_blank" rel="noopener">Try the stylist</a></nav></header>
-<section class=hero><video autoplay muted loop playsinline preload=auto poster="hero_poster.jpg" aria-label="A couple in three outfits at one celebration"><source src="hero.mp4" type="video/mp4"></video><div class=hshade></div><div class=hlogo aria-hidden=true>SHELF STYLIST</div>
+<section class=hero><video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload=auto poster="hero_poster.jpg" aria-label="A couple in three outfits at one celebration"><source src="hero.mp4" type="video/mp4"></video><div class=hshade></div><div class=hlogo aria-hidden=true>SHELF STYLIST</div>
 <div class=hcopy><h1 class=hook>She said yes. So did the shelf.</h1><p class=uvp>ShelfStylist helps independent boutique owners turn a shopper’s “what should I wear to…” into a sale at any hour, through a personal stylist that only recommends what’s actually on their shelf, in the shopper’s size and budget.</p>
 <a class="btn solid" href="https://shelfstylist.streamlit.app" target="_blank" rel="noopener">Try the live stylist</a> <a class="btn line" href="#contact" style="margin-left:8px">Start a free 30-day pilot</a></div><p class=credit>Video: our family photographer, used with permission</p></section>
 
@@ -158,4 +158,4 @@ function go(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
 window.addEventListener('pageshow',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});
 window.addEventListener('focus',go);v.addEventListener('pause',function(){if(!document.hidden)setTimeout(go,300);});
 v.addEventListener('stalled',function(){v.load();go();});go();})();
-</script></body></html>
+(function(){var v=document.querySelector('video');if(!v)return;function go(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}['click','touchstart','scroll','keydown','mousemove'].forEach(function(e){window.addEventListener(e,go,{passive:true});});})();</script></body></html>
