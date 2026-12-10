@@ -9,7 +9,7 @@ Fraunces (headings), Inter (body), IBM Plex Mono (tags).
 
 The AI pipeline lives in concierge.py and is not changed by this file.
 """
-import csv, html, io, os
+import csv, html, io, os, re
 from datetime import datetime
 
 import streamlit as st
@@ -103,6 +103,34 @@ def icon(cat, size=22):
 def esc(x):
     """Escape for HTML and stop Streamlit from reading $ as a maths formula."""
     return html.escape(str(x)).replace("$", "&#36;")
+
+
+# Product photos: the demo catalog comes from DummyJSON (Assignment 3), which hosts a photo of every product.
+_DJ_CAT = {("dress", "women"): "womens-dresses", ("sunglasses", "unisex"): "sunglasses", ("bag", "women"): "womens-bags",
+           ("jewellery", "women"): "womens-jewellery", ("shirt", "men"): "mens-shirts", ("shoes", "men"): "mens-shoes",
+           ("shoes", "women"): "womens-shoes", ("top", "women"): "tops", ("watch", "men"): "mens-watches",
+           ("watch", "women"): "womens-watches"}
+_BY_ID = {p["product_id"]: p for p in CATALOG}
+_BY_NAME = {p["name"]: p for p in CATALOG}
+
+
+def photo_url(p):
+    row = _BY_ID.get(p.get("product_id")) or _BY_NAME.get(p.get("name")) or p
+    cat = _DJ_CAT.get((row.get("category"), row.get("gender")))
+    if not cat:
+        return ""
+    slug = re.sub(r"[^a-z0-9]+", "-", str(row["name"]).lower().replace("'", "")).strip("-")
+    return f"https://cdn.dummyjson.com/product-images/{cat}/{slug}/thumbnail.webp"
+
+
+def photo(p, cls, fallback_size):
+    """Product photo with the brand icon as a fallback if the image cannot load."""
+    url = photo_url(p)
+    ic = icon(p.get("category", "bag"), fallback_size)
+    if not url:
+        return f'<div class="{cls} noimg">{ic}</div>'
+    return (f'<div class="{cls}"><img src="{url}" alt="{esc(p.get("name", ""))}" loading="lazy" '
+            f'><span class="fb">{ic}</span></div>')
 
 
 def money(x):
@@ -301,6 +329,19 @@ h1,h2,h3,h4{font-family:'Bodoni Moda',Georgia,serif!important;color:var(--pw)!im
   .ss-stub{width:70px;}.ss-stub .rk{font-size:1.7rem;}.ss-stub .cat{display:none;}
   .ss-ring{width:58px;height:58px}.ss-ring>div{width:46px;height:46px}
 }
+
+/* product photos */
+.ss-stub{width:190px!important;justify-content:flex-start!important;padding:1rem .9rem!important;}
+.ss-stub .ph{width:100%;aspect-ratio:1;border-radius:4px;background:#F0ECE7;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:.4rem;}
+.ss-stub .ph,.ss-near .nph,.ss-item .iph{position:relative;}
+.ss-stub .ph img,.ss-near .nph img,.ss-item .iph img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;background:#F0ECE7;color:transparent;font-size:0;}
+.ss-stub .ph .fb,.ss-near .nph .fb,.ss-item .iph .fb{position:absolute;inset:0;display:flex;z-index:0;}
+.ss-stub .ph .fb,.ss-near .nph .fb,.ss-item .iph .fb,.noimg{align-items:center;justify-content:center;color:var(--pe);}
+.ss-stub .ph.noimg{background:#201F24;}
+.ss-stub .rk{font-size:1.7rem!important;}
+.ss-near .nph{width:64px;height:64px;flex-shrink:0;border-radius:4px;background:#F0ECE7;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.ss-item .iph{width:100%;aspect-ratio:4/3;border-radius:4px;background:#F0ECE7;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:.6rem;}
+@media (max-width:760px){.ss-stub{width:96px!important;padding:.6rem!important;}.ss-stub .rk{font-size:1.2rem!important;}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -366,7 +407,7 @@ def render_pick(i, p, budget):
     stock_line = (f'<span class="low">{esc(p["stock"]).upper()} ✓</span>' if low else '<span class="ok">IN STOCK ✓</span>')
     show(f"""
 <div class="ss-pick">
-  <div class="ss-stub"><div class="rk">{i:02d}</div>{icon(p["category"], 40)}<div class="cat">{esc(p["category"])}</div></div>
+  <div class="ss-stub">{photo(p, "ph", 40)}<div class="rk">{i:02d}</div><div class="cat">{esc(p["category"])}</div></div>
   <div class="ss-body">
     <div class="ss-top">
       <div><div class="ss-name">{esc(p["name"])}</div>
@@ -466,7 +507,7 @@ with tab_find:
                 if res.near_misses:
                     st.caption("Closest pieces we have. They miss one of your limits, so they are not shown as matches:")
                     for p in res.near_misses:
-                        show(f'<div class="ss-near"><span style="color:var(--gold)">{icon(p["category"], 26)}</span>'
+                        show(f'<div class="ss-near">{photo(p, "nph", 26)}'
                              f'<div><b>{esc(p["name"])}</b> · {money(p["price_usd"])}<div class="miss">MISSES: {esc(p["why_not"]).upper()}</div></div></div>')
             else:
                 show(f'<div class="ss-state ss-err"><div class="h">The stylist is busy</div><p>{esc(res.message)} Nothing was saved or charged.</p></div>')
@@ -490,7 +531,7 @@ with tab_shelf:
         else:
             badge, cls = '<span class="badge b-in">In stock</span>', ""
         sizes = "One size" if p["sizes"] == ["One Size"] else " · ".join(p["sizes"])
-        cards.append(f'<div class="ss-item{cls}"><div class="ic">{icon(p["category"], 22)}</div>'
+        cards.append(f'<div class="ss-item{cls}">{photo(p, "iph", 30)}'
                      f'<div class="nm">{esc(p["name"])}</div><div class="pr">{money(p["price_usd"])}</div>'
                      f'<div class="tg">{esc(p["category"])} · {esc(sizes)}</div><div class="tg">{badge}</div></div>')
     show('<div class="ss-grid">' + "".join(cards) + "</div>")
