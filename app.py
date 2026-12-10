@@ -49,7 +49,7 @@ EXAMPLES = [
     ("Graduation gift", "Earrings as a gift for my sister's graduation", 100, ONE),
 ]
 MAX_REQUESTS_PER_VISIT = 25
-LIVE_SITE = "https://v0-shelfstylist.vercel.app"
+LIVE_SITE = "https://sharathreddyyy.github.io/luxecart-concierge/"
 LINKEDIN = "https://www.linkedin.com/in/sharath-reddy-8aab0a388/"
 GITHUB = "https://github.com/sharathreddyyy"
 EMAIL = "gsrsharathreddy@gmail.com"
