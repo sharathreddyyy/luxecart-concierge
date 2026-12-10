@@ -325,7 +325,7 @@ show(f"""
     <div class="q">“Sunglasses for a summer weekend away, stylish but not flashy”</div>
     <div class="bd">BUDGET &#36;50 · SIZE NOT NEEDED</div>
     <div class="row r1"><span>Black Sun Glasses</span><span>&#36;29.99<span class="ok">IN STOCK ✓</span></span></div>
-    <div class="row r2"><span>Classic Sun Glasses</span><span>&#36;24.99<span class="ok">IN STOCK ✓</span></span></div>
+    <div class="row r2"><span>Classic Sun Glasses</span><span>&#36;24.99<span class="ok">ONLY A FEW LEFT ✓</span></span></div>
     <div class="row r3"><span>Sunglasses</span><span>&#36;22.99<span class="ok">IN STOCK ✓</span></span></div>
     <span class="vf">3 OF 3 CHECKED ON THE SHELF</span>
     <div class="cap">Replay of a real request to the live app.</div>
