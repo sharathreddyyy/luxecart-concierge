@@ -13,6 +13,7 @@ import csv, html, io, os, re, urllib.parse
 from datetime import datetime
 
 import streamlit as st
+import time
 
 import concierge as C
 
@@ -35,6 +36,12 @@ def secret(name, default=""):
 CATALOG, VOCAB = load_data()
 API_KEY = secret("GEMINI_API_KEY")
 MODELS = [m.strip() for m in secret("GEMINI_MODELS", "gemini-3.1-flash-lite,gemini-3.8-flash").split(",") if m.strip()]
+
+
+@st.cache_resource
+def _answers():
+    return {}  # shared answer store: repeat questions are answered instantly from the checked result
+ANSWERS = _answers()
 SIZE_OPTIONS = {
     "Not sure / not needed": None,
     "XS": "XS", "S": "S", "M": "M", "L": "L", "XL": "XL",
@@ -479,8 +486,20 @@ with tab_find:
                 show('<div class="ss-think"><span class="mono" style="font-size:.76rem;color:#ABA397">Your stylist is</span>'
                      '<span class="st">01 reading your request</span><span class="st">02 matching the shelf</span>'
                      '<span class="st">03 checking price, size, stock</span></div>')
-            res = C.run_concierge(text, budget, size, CATALOG, VOCAB, API_KEY, MODELS)
+            ckey = (" ".join(text.lower().split()), float(budget), size or "")
+            saved = ANSWERS.get(ckey)
+            if saved and time.time() - saved["at"] < 6 * 3600:
+                res, from_saved = saved["res"], saved
+            else:
+                res, from_saved = C.run_concierge(text, budget, size, CATALOG, VOCAB, API_KEY, MODELS), None
+                if res.status in ("ok", "no_match"):
+                    ANSWERS[ckey] = {"res": res, "at": time.time(), "clock": datetime.now().strftime("%H:%M")}
+                    if len(ANSWERS) > 200:
+                        ANSWERS.pop(next(iter(ANSWERS)))
             wait.empty()
+            if from_saved:
+                show(f'<div class="ss-note"><b>Same question as earlier.</b> ShelfStylist kept the answer it checked at {from_saved["clock"]} '
+                     f'(that run took {res.seconds} s), so it shows instantly. Same catalog, same price, size and stock checks.</div>')
             st.session_state.history.append({
                 "time": datetime.now().strftime("%H:%M"), "request": text.strip(), "budget_usd": budget,
                 "size": size or "-", "outcome": {"ok": "Pieces found", "needs_clarification": "Question asked",

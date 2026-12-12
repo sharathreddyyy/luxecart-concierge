@@ -71,39 +71,49 @@ def _gen(schema, temp, model):
     return g
 
 
+_SLOW = {}  # model -> time it last timed out or was busy; such a model is tried last for 10 minutes
+
+
+def _order(models):
+    now = time.time()
+    fresh = [m for m in models if now - _SLOW.get(m, 0) > 600]
+    return fresh + [m for m in models if m not in fresh]
+
+
 def call_gemini(api_key, models, system, payload, schema, temp, usage):
-    """Call Gemini with retry + fallback. Returns parsed JSON or raises ConciergeError."""
+    """Call Gemini with fast fallback. Returns parsed JSON or raises ConciergeError.
+    Each model gets one quick try; a model that times out or is busy is moved to the back for
+    10 minutes, so the next call goes straight to a model that is answering. Two passes in all."""
     if not api_key:
         raise ConciergeError("no_key", "ShelfStylist is not connected to its stylist service right now. Please try again later.")
     last = None
-    for model in models:
-        for attempt in range(2): # 2 tries per model (backoff 1 s), then the fallback model
+    for attempt in range(2):
+        if attempt:
+            time.sleep(2)
+        for model in _order(models):
             body = {"systemInstruction": {"parts": [{"text": system}]},
                     "contents": [{"role": "user", "parts": [{"text": json.dumps(payload)}]}],
                     "generationConfig": _gen(schema, temp, model)}
             try:
                 r = requests.post(API.format(model=model), headers={"x-goog-api-key": api_key},
-                                  json=body, timeout=20)
+                                  json=body, timeout=15 if attempt == 0 else 30)
             except requests.Timeout:
-                last = ("timeout", None)
-                time.sleep(2 ** attempt)
+                last = ("timeout", None); _SLOW[model] = time.time()
                 continue
             except requests.RequestException:
                 last = ("network", None)
-                time.sleep(2 ** attempt)
                 continue
             if r.status_code in (429, 500, 502, 503, 504):
-                last = ("rate_limit" if r.status_code == 429 else "busy", r.status_code)
-                time.sleep(2 ** attempt)
+                last = ("rate_limit" if r.status_code == 429 else "busy", r.status_code); _SLOW[model] = time.time()
                 continue
-            if r.status_code == 404:  # model retired: go to fallback model
-                last = ("model_unavailable", 404)
-                break
+            if r.status_code == 404:  # model retired: try the next one
+                last = ("model_unavailable", 404); _SLOW[model] = time.time() + 86400
+                continue
             if r.status_code in (400, 401, 403):
                 raise ConciergeError("rejected", "The stylist service did not accept the request. Please rephrase it and try again.")
             if r.status_code != 200:
                 last = ("service_error", r.status_code)
-                break
+                continue
             data = r.json()
             u = data.get("usageMetadata", {})
             usage["in"] += u.get("promptTokenCount", 0)
