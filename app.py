@@ -42,6 +42,11 @@ MODELS = [m.strip() for m in secret("GEMINI_MODELS", "gemini-3.1-flash-lite,gemi
 def _answers():
     return {}  # shared answer store: repeat questions are answered instantly from the checked result
 ANSWERS = _answers()
+
+
+def _ago(t):
+    m = int((time.time() - t) // 60)
+    return "just now" if m < 1 else ("1 minute ago" if m == 1 else (f"{m} minutes ago" if m < 60 else f"{m // 60} h {m % 60} min ago"))
 SIZE_OPTIONS = {
     "Not sure / not needed": None,
     "XS": "XS", "S": "S", "M": "M", "L": "L", "XL": "XL",
@@ -498,7 +503,7 @@ with tab_find:
                         ANSWERS.pop(next(iter(ANSWERS)))
             wait.empty()
             if from_saved:
-                show(f'<div class="ss-note"><b>Same question as earlier.</b> ShelfStylist kept the answer it checked at {from_saved["clock"]} '
+                show(f'<div class="ss-note"><b>Same question as earlier.</b> ShelfStylist kept the answer it checked {_ago(from_saved["at"])} '
                      f'(that run took {res.seconds} s), so it shows instantly. Same catalog, same price, size and stock checks.</div>')
             st.session_state.history.append({
                 "time": datetime.now().strftime("%H:%M"), "request": text.strip(), "budget_usd": budget,
